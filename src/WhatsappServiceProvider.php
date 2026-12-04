@@ -20,6 +20,7 @@ class WhatsappServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         $this->injectSidebarMenu();
+        $this->registerDashboardCard();
     }
 
     protected function injectSidebarMenu(): void
@@ -33,5 +34,13 @@ class WhatsappServiceProvider extends ServiceProvider
             $items[] = ['label' => 'Whatsapp', 'icon' => 'fa-brands fa-whatsapp', 'route' => 'whatsapp.*', 'children' => [$sessions, $sendMessage, $apiDocs]];
             config(['menu.sidebar.workspace.items' => $items]);
         }
+    }
+
+    protected function registerDashboardCard(): void
+    {
+        $cards = config('dashboard.cards', []);
+        $cards[] = 'whatsapp::dashboard-card';
+
+        config(['dashboard.cards' => $cards]);
     }
 }
