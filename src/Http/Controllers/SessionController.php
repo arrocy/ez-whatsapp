@@ -19,6 +19,9 @@ class SessionController extends Controller
 {
     public function index(ApiClient $client): View
     {
+        \Helper::checkEnJson([base_path('arrocy/ez-whatsapp/src'), base_path('arrocy/ez-whatsapp/resources')], 'ez-whatsapp');
+        \Helper::checkBrowserLang($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '');
+
         $accessToken = setting('access_token');
         $sessions = [];
 
