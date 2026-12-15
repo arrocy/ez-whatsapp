@@ -24,23 +24,8 @@
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "repositories": [{
-        "name": "ez-ai-bot",
-        "type": "vcs",
-        "url": "https://github.com/arrocy/ez-ai-bot"
-    },{
-        "name": "ez-file-manager",
-        "type": "vcs",
-        "url": "https://github.com/arrocy/ez-file-manager"
-    },{
-        "name": "ez-phonebook",
-        "type": "vcs",
-        "url": "https://github.com/arrocy/ez-phonebook"
-    },{
-        "name": "ez-template",
-        "type": "vcs",
-        "url": "https://github.com/arrocy/ez-template"
+        "type": "path",
+        "url": "arrocy/*"
     }]
 }
