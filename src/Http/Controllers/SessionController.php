@@ -31,11 +31,51 @@ class SessionController extends Controller
 
         if (is_string($accessToken) && $accessToken !== '') {
             try {
-                $sessions = $client->getSessions();
-                if ($request->user()->role !== 'admin') {
-                    // filter out sessions that are not in the database for the current user
-                    $dbSessions = Session::query()->where('user_id', $request->user()->getAuthIdentifier())->pluck('id')->toArray();
-                    $sessions = array_filter($sessions, static fn (array $session): bool => in_array($session['id'] ?? null, $dbSessions, true));
+                $sessionsFromApi = $client->getSessions();
+                $sessions = [];
+                $invalidSessionCount = 0;
+
+                foreach ($sessionsFromApi as $session) {
+                    if (! is_array($session)
+                        || ! is_string($session['id'] ?? null)
+                        || $session['id'] === '') {
+                        $invalidSessionCount++;
+
+                        continue;
+                    }
+
+                    $sessions[] = $session;
+                }
+
+                if ($invalidSessionCount > 0) {
+                    Log::warning('The Node API returned WhatsApp sessions without a valid ID.', [
+                        'count' => $invalidSessionCount,
+                    ]);
+                }
+
+                if ($request->user()->role === 'admin') {
+                    $dbSessionIds = Session::pluck('id')->all();
+
+                    foreach ($sessions as $session) {
+                        if (in_array($session['id'], $dbSessionIds, true)) {
+                            continue;
+                        }
+
+                        Session::updateOrCreate(
+                            ['id' => $session['id']],
+                            ['user_id' => $request->user()->getAuthIdentifier()],
+                        );
+                    }
+                } else {
+                    $userSessionIds = Session::query()
+                        ->where('user_id', $request->user()->getAuthIdentifier())
+                        ->pluck('id')
+                        ->all();
+
+                    $sessions = array_values(array_filter(
+                        $sessions,
+                        static fn (array $session): bool => in_array($session['id'], $userSessionIds, true),
+                    ));
                 }
             } catch (ConnectionException|RequestException $exception) {
                 Log::warning('Unable to load WhatsApp sessions from the Node API.', [
