@@ -24,6 +24,8 @@
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0"
     },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "repositories": [{
         "name": "ez-ai-bot",
         "type": "vcs",

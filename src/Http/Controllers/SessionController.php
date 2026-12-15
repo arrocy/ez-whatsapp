@@ -32,9 +32,11 @@ class SessionController extends Controller
         if (is_string($accessToken) && $accessToken !== '') {
             try {
                 $sessions = $client->getSessions();
-                // filter out sessions that are not in the database for the current user
-                $dbSessions = Session::query()->where('user_id', $request->user()->getAuthIdentifier())->pluck('id')->toArray();
-                $sessions = array_filter($sessions, static fn (array $session): bool => in_array($session['id'] ?? null, $dbSessions, true));
+                if ($request->user()->role !== 'admin') {
+                    // filter out sessions that are not in the database for the current user
+                    $dbSessions = Session::query()->where('user_id', $request->user()->getAuthIdentifier())->pluck('id')->toArray();
+                    $sessions = array_filter($sessions, static fn (array $session): bool => in_array($session['id'] ?? null, $dbSessions, true));
+                }
             } catch (ConnectionException|RequestException $exception) {
                 Log::warning('Unable to load WhatsApp sessions from the Node API.', [
                     'exception' => $exception::class,
