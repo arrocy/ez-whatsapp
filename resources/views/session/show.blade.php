@@ -175,7 +175,7 @@
     <div class="col-lg-6">
         <x-card>
             <h2 class="h5 fw-bold mb-3">@lang('Send a text message')</h2>
-            <form method="POST" action="{{ route('whatsapp.send-message.text', $session['id']) }}">
+            <form method="POST" action="{{ route('whatsapp.send-message.text', $session['id']) }}" data-submit-animation-form>
                 @csrf
                 <div class="mb-3">
                     <x-input name="chatId" label="Recipient number" placeholder="+15551234567" maxlength="50" required />
@@ -190,7 +190,7 @@
     <div class="col-lg-6">
         <x-card>
             <h2 class="h5 fw-bold mb-3">@lang('Send a media message')</h2>
-            <form method="POST" action="{{ route('whatsapp.send-message.media', $session['id']) }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('whatsapp.send-message.media', $session['id']) }}" enctype="multipart/form-data" data-submit-animation-form>
                 @csrf
                 <div class="mb-3">
                     <x-input name="chatId" label="Recipient number" placeholder="+15551234567" maxlength="50" required />
@@ -205,6 +205,13 @@
                 <x-button variant="dark" type="submit"><i class="fa-solid fa-paperclip me-2"></i>@lang('Send media')</x-button>
             </form>
         </x-card>
+    </div>
+</div>
+<div class="submit-animation-overlay d-none" data-submit-animation-overlay aria-hidden="true">
+    <div class="text-center text-white p-4" role="status" aria-live="polite" aria-busy="true">
+        <span class="spinner-border mb-3" aria-hidden="true"></span>
+        <p class="fw-semibold mb-0">@lang('Sending your message...')</p>
+        <span class="visually-hidden">@lang('Please wait')</span>
     </div>
 </div>
 @endif

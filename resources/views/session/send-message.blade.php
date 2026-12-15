@@ -27,7 +27,7 @@
 @endif
 
 <x-card>
-    <form method="POST" action="{{ route('whatsapp.send-message') }}">
+    <form method="POST" action="{{ route('whatsapp.send-message') }}" data-submit-animation-form>
         @csrf
 
         <div class="row">
@@ -149,6 +149,13 @@
         </div>
     </form>
 </x-card>
+<div class="submit-animation-overlay d-none" data-submit-animation-overlay aria-hidden="true">
+    <div class="text-center text-white p-4" role="status" aria-live="polite" aria-busy="true">
+        <span class="spinner-border mb-3" aria-hidden="true"></span>
+        <p class="fw-semibold mb-0">@lang('Sending your message...')</p>
+        <span class="visually-hidden">@lang('Please wait')</span>
+    </div>
+</div>
 @endsection
 
 @push('scripts')

@@ -18,19 +18,20 @@ use Symfony\Component\Mime\MimeTypes;
 
 class SendMessageController extends Controller
 {
-    public function index(ApiClient $client): View
+    public function index(Request $request, ApiClient $client): View
     {
         $accessToken = setting('access_token');
         $sessions = [];
 
-        $phonebooks = Phonebook::where('user_id', auth()->id())->get();
-        $templates = Template::where('user_id', auth()->id())->get();
+        $userId = $request->user()->getAuthIdentifier();
+        $phonebooks = Phonebook::where('user_id', $userId)->get();
+        $templates = Template::where('user_id', $userId)->get();
 
         try {
             if (is_string($accessToken) && $accessToken !== '') {
                 $sessions = $client->getSessions();
                 // filter out sessions that are not in the database for the current user
-                $dbSessions = Session::query()->where('user_id', auth()->id())->pluck('id')->toArray();
+                $dbSessions = Session::query()->where('user_id', $userId)->pluck('id')->toArray();
                 $sessions = array_filter($sessions, static fn (array $session): bool => in_array($session['id'] ?? null, $dbSessions, true));
             }
         } catch (ConnectionException|RequestException $exception) {

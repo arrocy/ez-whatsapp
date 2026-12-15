@@ -17,7 +17,28 @@
     },
     "require": {
         "php": "^8.3",
+        "arrocy/ez-ai-bot": "dev-main",
+        "arrocy/ez-file-manager": "dev-main",
+        "arrocy/ez-phonebook": "dev-main",
+        "arrocy/ez-template": "dev-main",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0"
-    }
+    },
+    "repositories": [{
+        "name": "ez-ai-bot",
+        "type": "vcs",
+        "url": "https://github.com/arrocy/ez-ai-bot"
+    },{
+        "name": "ez-file-manager",
+        "type": "vcs",
+        "url": "https://github.com/arrocy/ez-file-manager"
+    },{
+        "name": "ez-phonebook",
+        "type": "vcs",
+        "url": "https://github.com/arrocy/ez-phonebook"
+    },{
+        "name": "ez-template",
+        "type": "vcs",
+        "url": "https://github.com/arrocy/ez-template"
+    }]
 }
