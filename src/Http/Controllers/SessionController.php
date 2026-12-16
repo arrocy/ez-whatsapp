@@ -301,7 +301,7 @@ class SessionController extends Controller
         }
 
         if ($activeOrder !== null) {
-            return $this->maxSessionsFromData($activeOrder->data);
+            return data_get($activeOrder->data, 'max_sessions', 0);
         }
 
         $freeProduct = Product::query()->where('name', 'free')->first();
@@ -310,18 +310,7 @@ class SessionController extends Controller
             throw new RuntimeException('The free product plan is not configured.');
         }
 
-        return $this->maxSessionsFromData($freeProduct->data);
-    }
-
-    private function maxSessionsFromData(mixed $data): int
-    {
-        $maxSessions = filter_var(data_get($data, 'max_sessions'), FILTER_VALIDATE_INT);
-
-        if ($maxSessions === false || $maxSessions < 0) {
-            throw new RuntimeException('The current plan has an invalid max_sessions value.');
-        }
-
-        return $maxSessions;
+        return data_get($freeProduct->data, 'features.max_sessions', 0);
     }
 
     private function hasSessionCapacity(
