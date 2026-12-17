@@ -18,7 +18,6 @@
     "require": {
         "php": "^8.3",
         "arrocy/ez-ai-bot": "dev-main",
-        "arrocy/ez-file-manager": "dev-main",
         "arrocy/ez-phonebook": "dev-main",
         "arrocy/ez-template": "dev-main",
         "illuminate/database": "^13.0",
